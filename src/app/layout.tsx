@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE } from "@/content/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -19,7 +18,7 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
-/** Root document: fonts, saved theme, header and footer. */
+/** Root document: fonts, saved theme, and header. */
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
@@ -38,7 +37,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <div className="flex min-h-dvh flex-col">
           <SiteHeader />
           <div className="flex-1">{children}</div>
-          <SiteFooter />
         </div>
       </body>
     </html>

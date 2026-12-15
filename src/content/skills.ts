@@ -2,12 +2,17 @@ import type { IconType } from "react-icons";
 import { FaAws, FaJava } from "react-icons/fa6";
 import { RiOpenaiFill } from "react-icons/ri";
 import {
-  SiApachespark,
+  SiApachekafka,
+  SiClaudecode,
   SiCplusplus,
+  SiCursor,
+  SiDatabricks,
   SiDocker,
   SiFastapi,
   SiFlask,
+  SiGhostty,
   SiGit,
+  SiGnubash,
   SiGooglecloud,
   SiGraphql,
   SiHaskell,
@@ -18,14 +23,15 @@ import {
   SiLinux,
   SiNextdotjs,
   SiNodedotjs,
+  SiOllama,
   SiOpencv,
   SiPostgresql,
   SiPython,
   SiPytorch,
-  SiR,
   SiReact,
   SiRedis,
   SiScikitlearn,
+  SiSnowflake,
   SiSqlite,
   SiSwift,
   SiTailwindcss,
@@ -33,6 +39,7 @@ import {
   SiTypescript,
   SiVuedotjs,
 } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 export interface Skill {
   name: string;
@@ -56,6 +63,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: "Hugging Face", icon: SiHuggingface },
       { name: "LangChain", icon: SiLangchain },
       { name: "OpenCV", icon: SiOpencv },
+      { name: "Ollama", icon: SiOllama },
     ],
   },
   {
@@ -67,7 +75,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: "Swift", icon: SiSwift },
       { name: "Java", icon: FaJava },
       { name: "SQL", icon: SiSqlite },
-      { name: "R", icon: SiR },
+      { name: "Bash", icon: SiGnubash },
       { name: "Haskell", icon: SiHaskell },
     ],
   },
@@ -93,10 +101,21 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: "Google Cloud", icon: SiGooglecloud },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "Redis", icon: SiRedis },
-      { name: "Git", icon: SiGit },
       { name: "Jenkins", icon: SiJenkins },
       { name: "Linux", icon: SiLinux },
-      { name: "Apache Spark", icon: SiApachespark },
+      { name: "Kafka", icon: SiApachekafka },
+      { name: "Snowflake", icon: SiSnowflake },
+      { name: "Databricks", icon: SiDatabricks },
+    ],
+  },
+  {
+    title: "Dev Tools",
+    skills: [
+      { name: "Cursor", icon: SiCursor },
+      { name: "Claude Code", icon: SiClaudecode },
+      { name: "Ghostty", icon: SiGhostty },
+      { name: "VS Code", icon: VscVscode },
+      { name: "Git", icon: SiGit },
     ],
   },
 ];

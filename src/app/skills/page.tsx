@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Skills" };
 /** Skills grouped by category, each shown with its icon. */
 export default function SkillsPage() {
   return (
-    <PageShell title="Skills" intro="Technologies I use to design, build, and ship reliable products.">
+    <PageShell title="Skills" intro="Technologies I use to design, build, and ship reliable products. (I swear this isn't larp)">
       <div className="space-y-16">
         {SKILL_CATEGORIES.map((category) => (
           <Reveal key={category.title}>
