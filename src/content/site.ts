@@ -7,14 +7,23 @@ export const SITE = {
 export interface NavItem {
   label: string;
   href: string;
+  /** Dropdown links shown under this item. */
+  children?: readonly NavItem[];
 }
 
 /** Primary navigation, in display order. */
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
+  {
+    label: "Experience",
+    href: "/experience",
+    children: [
+      { label: "Work", href: "/experience/" },
+      { label: "Education", href: "/experience/?tab=education" },
+      { label: "Skills", href: "/experience/?tab=skills" },
+    ],
+  },
   { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skills" },
 ];
 
 /** Profile pages and documents linked from the icon row. */
