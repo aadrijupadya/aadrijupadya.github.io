@@ -3,6 +3,7 @@ import Link from "next/link";
 import profilePhoto from "@/assets/photos/prof_full_body.jpg";
 import { DotField } from "@/components/DotField";
 import { HeroGreeting } from "@/components/HeroGreeting";
+import { NowPanel } from "@/components/NowPanel";
 import { SocialIcons } from "@/components/SocialIcons";
 
 /** Home page: introduction, fitted to one screen on desktop. */
@@ -11,7 +12,7 @@ export default function HomePage() {
     <main>
       <section className="relative isolate flex min-h-[calc(100dvh-4rem)] flex-col overflow-hidden lg:[@media(min-height:640px)]:h-[calc(100dvh-4rem)]">
         <DotField />
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1fr_18rem] lg:grid-rows-[auto_1fr] lg:gap-x-16 xl:grid-cols-[1fr_20rem]">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pt-14 sm:px-8 sm:pt-14 lg:grid-cols-[1fr_18rem] lg:grid-rows-[auto_1fr] lg:gap-x-16 xl:grid-cols-[1fr_20rem]">
           <HeroGreeting />
           <Image
             src={profilePhoto}
@@ -31,10 +32,9 @@ export default function HomePage() {
               <a className="marker-link" href="https://dles.aukspot.com/" target="_blank" rel="noreferrer">
                 playing games
               </a>
-              , the outdoors, cooking, and lifting. I&apos;m currently reading <i>Catch-22</i>  by Joseph Heller and
-              watching <i>The Sopranos</i>.
+              , the outdoors, cooking, and lifting. 
             </p>
-            <p className="mt-10 max-w-xl leading-relaxed text-pretty">
+            <p className="mt-6 max-w-xl leading-relaxed text-pretty">
               Check out what I&apos;ve built{" "}
               <Link className="marker-link" href="/projects">
                 here
@@ -49,9 +49,10 @@ export default function HomePage() {
               </Link>
               .
             </p>
+            <NowPanel />
           </div>
         </div>
-        <div className="mx-auto mt-auto flex w-full max-w-6xl justify-end px-5 pt-20 pb-6 sm:px-8">
+        <div className="mx-auto mt-auto flex w-full max-w-6xl justify-end px-5 pt-6 pb-4 sm:px-8">
           <SocialIcons />
         </div>
       </section>
