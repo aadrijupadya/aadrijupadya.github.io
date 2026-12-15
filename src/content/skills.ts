@@ -11,6 +11,7 @@ import {
   SiFastapi,
   SiFlask,
   SiGhostty,
+  SiGerrit,
   SiGit,
   SiGnubash,
   SiGooglecloud,
@@ -116,6 +117,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: "Ghostty", icon: SiGhostty },
       { name: "VS Code", icon: VscVscode },
       { name: "Git", icon: SiGit },
+      { name: "Gerrit", icon: SiGerrit },
     ],
   },
 ];
