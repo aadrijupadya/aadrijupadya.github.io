@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f5f5f2;
+  --raised: #ebebe6;
+  --fg: #14140f;
+  --soft: #515148;
+  --line: #d9d9ce;
+  --mark: #f4f27a;
+  --accent: #7d7a12;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141413;
+  --raised: #1c1c1a;
+  --fg: #f3f3ea;
+  --soft: #a9a99c;
+  --line: #2b2b25;
+  --mark: #fcfb9b;
+  --accent: #fcfb9b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-accent: var(--accent);
+  --color-ink: #14140f;
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-light tracking-tight text-balance;
+  }
+
+  ::selection {
+    @apply bg-mark text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+}
+
+/* Inline links: a highlighter line that sweeps to fill the text on hover. */
+@utility marker-link {
+  border-bottom: 1px solid var(--accent);
+  background: linear-gradient(var(--mark), var(--mark)) 0 100% / 100% 0 no-repeat;
+  transition:
+    background-size 220ms ease,
+    color 220ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 100%;
+    color: var(--color-ink);
+  }
+}
+
+/* Fades the dots in from the top so they stay quiet behind text. */
+@utility dot-field-mask {
+  mask-image: linear-gradient(to bottom, transparent, black 60%);
+}
+
+/* Home heading: letters spring up into place, and lift slightly on hover. */
+@utility hero-letter {
+  display: inline-block;
+  animation: hero-letter 620ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  transition: translate 200ms cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  &:hover {
+    translate: 0 -0.07em;
+  }
+}
+
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+    rotate: 14deg;
+  }
+}
+
+/* The stroke drawn under the name. */
+@utility hero-marker {
+  transform-origin: left;
+  animation: hero-marker 480ms cubic-bezier(0.7, 0, 0.2, 1) backwards;
+}
+
+@keyframes hero-marker {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@utility page-enter {
+  animation: page-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
