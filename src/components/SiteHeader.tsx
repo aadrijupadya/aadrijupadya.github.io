@@ -56,6 +56,11 @@ function NavLink({ item, isActive, onNavigate }: NavLinkProps) {
   );
 }
 
+/** True when the current path is the item's page or any page beneath it. */
+function isItemActive(currentPath: string, href: string): boolean {
+  return href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`);
+}
+
 /** Site-wide header: name, navigation, theme toggle and the mobile menu. */
 export function SiteHeader() {
   const currentPath = normalizePath(usePathname());
@@ -78,7 +83,7 @@ export function SiteHeader() {
               <NavLink
                 key={item.href}
                 item={item}
-                isActive={currentPath === item.href}
+                isActive={isItemActive(currentPath, item.href)}
                 onNavigate={() => setIsMenuOpen(false)}
               />
             ))}

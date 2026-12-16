@@ -24,6 +24,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     ],
   },
   { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
 ];
 
 /** Profile pages and documents linked from the icon row. */
